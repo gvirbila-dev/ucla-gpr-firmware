@@ -1,0 +1,19 @@
+
+
+# macOS
+.DS_Store
+
+# CCS workspace 
+.metadata/
+RemoteSystemsTempFiles/
+.jxbrowser.userdata/
+.launches/
+
+# Build output
+Debug/
+Release/
+
+# Editior
+.vscode/
+
+

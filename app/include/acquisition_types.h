@@ -1,0 +1,113 @@
+/*
+ * Copyright (c) 2026 [Copyright Holder]
+ * All rights reserved.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
+ * FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
+ * COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+ * INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+ * BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+ * CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN
+ * ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ * POSSIBILITY OF SUCH DAMAGE.
+ */
+
+#ifndef _ACQUISITION_TYPES_H_
+#define _ACQUISITION_TYPES_H_
+
+/** 
+ * Add fixed values for readout rates of 1, 5 and 10Hz.
+    uint8_t AVERAGES_LL;         // ADDR 60L 
+    uint8_t AVERAGES_LH;         // ADDR 60H
+    uint8_t AVERAGES_HL;         // ADDR 61L
+    uint8_t AVERAGES_HH;         // ADDR 61H
+ */
+
+#define ACQ_FRAME_SIZE              16384U
+#define ACQ_LENGTH_DEFUALT          ACQ_FRAME_SIZE
+
+#define ACQ_MODE_FULL_SIZE          16384U
+#define ACQ_MODE_HALF_SIZE          8192U
+#define ACQ_MODE_QUARTER_SIZE       4096U
+#define ACQ_MODE_EIGHTH_SIZE        2048U
+
+#define ACQ_LEN_16384               16384U
+#define ACQ_LEN_8192                8192U
+#define ACQ_LEN_4096                4096U
+#define ACQ_LEN_2048                2048U
+#define ACQ_LEN_1024                1024U
+#define ACQ_LEN_512                 512U
+#define ACQ_LEN_256                 256U
+#define ACQ_LEN_128                 128U
+
+#define ACQ_FULL_1HZ_AVERAGES_LL    255U
+#define ACQ_FULL_1HZ_AVERAGES_LH    255U
+#define ACQ_FULL_1HZ_AVERAGES_HL    255U
+#define ACQ_FULL_1HZ_AVERAGES_HH    255U
+
+#define ACQ_FULL_5HZ_AVERAGES_LL    255U
+#define ACQ_FULL_5HZ_AVERAGES_LH    255U
+#define ACQ_FULL_5HZ_AVERAGES_HL    0U
+#define ACQ_FULL_5HZ_AVERAGES_HH    0U
+
+#define ACQ_FULL_10HZ_AVERAGES_LL   255U
+#define ACQ_FULL_10HZ_AVERAGES_LH   255U
+#define ACQ_FULL_10HZ_AVERAGES_HL   0U
+#define ACQ_FULL_10HZ_AVERAGES_HH   0U
+
+#define ACQ_CUSTOM_AVERAGES_LL      255U
+#define ACQ_CUSTOM_AVERAGES_LH      255U
+#define ACQ_CUSTOM_AVERAGES_HL      0U
+#define ACQ_CUSTOM_AVERAGES_HH      0U
+
+typedef enum
+{
+    ACQ_MODE_FULL_1HZ       = 0x10U,
+    ACQ_MODE_FULL_5HZ       = 0x11U,
+    ACQ_MODE_FULL_10HZ      = 0x12U,
+
+    ACQ_MODE_HALF_1HZ       = 0x20U,
+    ACQ_MODE_HALF_5HZ       = 0x21U,
+    ACQ_MODE_HALF_10HZ      = 0x22U,
+
+    ACQ_MODE_QUARTER_1HZ    = 0x30U,
+    ACQ_MODE_QUARTER_5HZ    = 0x31U,
+    ACQ_MODE_QUARTER_10HZ   = 0x32U,
+
+    ACQ_MODE_EIGHTH_1HZ     = 0x40U,
+    ACQ_MODE_EIGHTH_5HZ     = 0x41U,
+    ACQ_MODE_EIGHTH_10HZ    = 0x42U,
+
+    ACQ_MODE_CUSTOM         = 0x50
+
+} acquisition_mode_t;
+
+typedef enum{
+    ACQ_LEN_SEL_16384       = 0x00U,
+    ACQ_LEN_SEL_8192        = 0x01U,
+    ACQ_LEN_SEL_4096        = 0x02U,
+    ACQ_LEN_SEL_2048        = 0x03U,
+    ACQ_LEN_SEL_1024        = 0x04U,
+    ACQ_LEN_SEL_512         = 0x05U,
+    ACQ_LEN_SEL_256         = 0x06U,
+    ACQ_LEN_SEL_128         = 0x07U
+} acquisition_length_t; 
+
+typedef struct{
+    uint8_t     acq_len;
+    uint8_t     AVERAGES_LL;
+    uint8_t     AVERAGES_LH;
+    uint8_t     AVERAGES_HL;
+    uint8_t     AVERAGES_HH;
+} acquisition_custom_t; 
+
+typedef enum{
+    ACQ_STATUS_OFF            = 0x00U,
+    ACQ_STATUS_RUN            = 0x01U,
+} acquistion_status_t; 
+
+#endif // _ACQUISITION_TYPES_H_
